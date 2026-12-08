@@ -1,0 +1,4 @@
+<resources>
+    <string name="autofill_service_name">Stillkey</string>
+    <string name="autofill_service_description">Fill matching saved logins from your encrypted Stillkey vault.</string>
+</resources>

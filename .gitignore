@@ -1,6 +1,16 @@
 .DS_Store
 .wrangler/
 node_modules/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.mobileprovision
+*.p8
+key.properties
+.env
+.env.*
+!.env.example
 public/app/
 stillkey_app/.dart_tool/
 stillkey_app/.flutter-plugins
