@@ -1,0 +1,12 @@
+{
+  "name": "stillkey-password-vault-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:web": "cd stillkey_app && flutter build web --base-href /app/ && rm -rf ../public/app && mkdir -p ../public/app && cp -R build/web/. ../public/app/ && cp ../index.html ../public/index.html",
+    "deploy": "npm run build:web && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}

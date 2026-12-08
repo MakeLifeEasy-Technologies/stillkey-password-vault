@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.schemastore.org/wrangler.json",
+  "name": "stillkey-password-vault",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "pd.makelifeeasy.co.in",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -1,0 +1,15 @@
+.DS_Store
+.wrangler/
+node_modules/
+public/app/
+stillkey_app/.dart_tool/
+stillkey_app/.flutter-plugins
+stillkey_app/.flutter-plugins-dependencies
+stillkey_app/build/
+stillkey_app/ios/Flutter/ephemeral/
+stillkey_app/android/.gradle/
+stillkey_app/android/app/build/
+stillkey_app/macos/Flutter/ephemeral/
+stillkey_app/windows/flutter/ephemeral/
+stillkey_app/linux/flutter/ephemeral/
+stillkey_app/.idea/
