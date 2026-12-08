@@ -36,4 +36,11 @@ Android includes an `AutofillService` for Android 8.0 and later. Users must enab
 
 ## Cloudflare website
 
-The root `index.html` is the landing page. The Flutter web build is published under `/app/`. Run the build command above from `stillkey_app` before deploying with Wrangler.
+The root `index.html` is the landing page. The Flutter web build is published under `/app/`. The `deploy/pd-makelifeeasy` branch builds and deploys the site to `https://pd.makelifeeasy.co.in` whenever it receives a push. The workflow uses the custom domain configured in `wrangler.jsonc`, so its deployments update the live site.
+
+Add these GitHub Actions repository secrets before the first deployment:
+
+- `CLOUDFLARE_API_TOKEN`: an account scoped Cloudflare API token with the **Edit Cloudflare Workers** permission.
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID that owns the Worker and domain.
+
+The deployment is run by `.github/workflows/deploy-pd-domain.yml`. Push changes to `deploy/pd-makelifeeasy`; pushes to `main` do not trigger this workflow.

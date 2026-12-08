@@ -1,0 +1,44 @@
+name: Deploy Stillkey to pd.makelifeeasy.co.in
+
+on:
+  push:
+    branches:
+      - deploy/pd-makelifeeasy
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stillkey-pd-domain
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out deployment branch
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: |
+          npm install
+          cd stillkey_app
+          flutter pub get
+
+      - name: Build website and web vault
+        run: npm run build:web
+
+      - name: Deploy to Cloudflare Worker
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

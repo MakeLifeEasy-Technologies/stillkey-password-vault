@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build:web": "cd stillkey_app && flutter build web --base-href /app/ && rm -rf ../public/app && mkdir -p ../public/app && cp -R build/web/. ../public/app/ && cp ../index.html ../public/index.html && cp ../downloads.js ../public/downloads.js",
+    "build:web": "cd stillkey_app && flutter build web --base-href /app/ && rm -rf ../public/app && mkdir -p ../public/app && cp -R build/web/. ../public/app/ && cp ../index.html ../public/index.html && cp ../downloads.js ../public/downloads.js && cp ../favicon.svg ../public/favicon.svg",
     "deploy": "npm run build:web && wrangler deploy"
   },
   "devDependencies": {
