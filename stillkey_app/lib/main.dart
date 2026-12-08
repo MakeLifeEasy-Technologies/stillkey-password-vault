@@ -311,21 +311,25 @@ class _VaultHomeState extends State<VaultHome> with WidgetsBindingObserver {
   }
 
   Future<void> _toggleBiometrics() async {
-    if (_biometricEnabled) {
-      await _vault.disableBiometrics();
-      setState(() => _biometricEnabled = false);
-      _message('Biometric shortcut disabled.');
-      return;
+    try {
+      if (_biometricEnabled) {
+        await _vault.disableBiometrics();
+        if (mounted) setState(() => _biometricEnabled = false);
+        _message('Biometric shortcut disabled.');
+        return;
+      }
+      final supported = await _auth.isDeviceSupported();
+      if (!supported) {
+        _message('This device does not report local authentication support.');
+        return;
+      }
+      final ok = await _auth.authenticate(localizedReason: 'Enable biometric unlock for Stillkey');
+      if (!ok) return;
+      await _vault.enableBiometrics();
+      if (mounted) setState(() => _biometricEnabled = true);
+    } catch (error) {
+      _message('Could not change biometric unlock: ${error.toString()}');
     }
-    final supported = await _auth.isDeviceSupported();
-    if (!supported) {
-      _message('This device does not report local authentication support.');
-      return;
-    }
-    final ok = await _auth.authenticate(localizedReason: 'Enable biometric unlock for Stillkey');
-    if (!ok) return;
-    await _vault.enableBiometrics();
-    if (mounted) setState(() => _biometricEnabled = true);
   }
 
   Future<void> _editEntry([LoginEntry? entry]) async {
